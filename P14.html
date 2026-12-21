@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 14 - Tu laboratorio de IA local</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px;
+      line-height: 1.6;
+      color: #1f2937;
+      background-color: #f9fafb;
+    }
+    h1, h2, h3 {
+      color: #111827;
+    }
+    h1 {
+      border-bottom: 3px solid #2563eb;
+      padding-bottom: 8px;
+    }
+    section {
+      background: #ffffff;
+      padding: 20px;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #eff6ff;
+    }
+    blockquote {
+      background: #f3f4f6;
+      border-left: 4px solid #2563eb;
+      margin: 10px 0;
+      padding: 10px 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Práctica 14. Tu laboratorio de IA local</h1>
+  <p><strong>2º DAM · Grupo 9</strong></p>
+
+  <section>
+    <h2>1. Hardware del equipo</h2>
+    <ul>
+      <li><strong>CPU:</strong> AMD Ryzen 5 5500 (x86_64, AVX, AVX2)</li>
+      <li><strong>RAM:</strong> 31,80 GB</li>
+      <li><strong>GPU:</strong> NVIDIA GeForce RTX 5060 Ti — 15,93 GB VRAM (CUDA)</li>
+      <li><strong>Configuración:</strong> Offload KV Cache to GPU Memory activado y guardarraíl en Relajado.</li>
+    </ul>
+    <img src="1.png" alt="Captura de hardware en LM Studio">
+  </section>
+
+  <section>
+    <h2>2. Memoria estimada</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Modelo</th>
+          <th>Contexto 4 096 tokens</th>
+          <th>Contexto 32 768 tokens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Qwen3 0.6B Q4_K_M</td>
+          <td>597,74 MB</td>
+          <td>1,34 GB</td>
+        </tr>
+        <tr>
+          <td>Qwen3 0.6B Q8_0</td>
+          <td>919,75 MB</td>
+          <td>1,66 GB</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="grid">
+      <img src="3.png" alt="Q4_K_M contexto 4096">
+      <img src="2.png" alt="Q4_K_M contexto 32768">
+      <img src="4.png" alt="Q8_0 contexto 4096">
+      <img src="5.png" alt="Q8_0 contexto 32768">
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Benchmark de velocidad (medias globales)</h2>
+    <p>Se realizaron 30 ejecuciones en total (5 preguntas × 3 repeticiones × 2 modelos). El detalle completo y la gráfica están en la hoja de cálculo adjunta en el ZIP.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Modelo</th>
+          <th>Tiempo al 1.er token (media)</th>
+          <th>Velocidad de generación (media)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Qwen3 0.6B Q4_K_M</td>
+          <td>0,069 s</td>
+          <td>237,96 tok/s</td>
+        </tr>
+        <tr>
+          <td>Qwen3 0.6B Q8_0</td>
+          <td>0,095 s</td>
+          <td>258,92 tok/s</td>
+        </tr>
+      </tbody>
+    </table>
+    <img src="grafica.png" alt="Gráfica comparativa del benchmark">
+  </section>
+
+  <section>
+    <h2>4. Muestreo y temperatura</h2>
+    <p>Prompt utilizado: <em>«Escribe el principio de un cuento sobre una bicicleta sin frenos.»</em></p>
+
+    <h3>Temperatura 0.2 (67,09 tok/s | 121 tokens | 0,13 s)</h3>
+    <blockquote>En un lugar tranquilo, en una montaña, había una bicicleta sin frenos. Era una bicicleta de madera, con una caja de ruedas que no necesitaba de frenos. Elige una ruta segura, y sin embargo, no se detuvo nunca. El cuento se desarrolla cuando una persona, que no sabía que la bicicleta era sin frenos, la encontró y decidió que era una bicicleta de madera que podría ayudar a nadie.</blockquote>
+
+    <h3>Temperatura 1.0 (63,60 tok/s | 91 tokens | 0,09 s)</h3>
+    <blockquote>El principio de un cuento sobre una bicicleta sin frenos puede ser: "En una ciudad de paz, una niña llamada Clara encontró una bicicleta que no tenía frenos. La bicicleta se movió sin parar, y Clara se sorprendió al ver que la ciudad tenía mucha movimiento." Este principio puede desarrollarse con una historia de amor, sorpresa o aprendizaje.</blockquote>
+
+    <h3>Temperatura 1.6 (62,78 tok/s | 119 tokens | 0,09 s)</h3>
+    <blockquote>El principio de un cuento sobre una bicicleta sin frenos puede ser: "El viejo Don Bélice, un curado con una bicicleta de dos cintas, no tenia frenos. Pero... lo que más le importaba era poder caminar por la ciudad sin detenerse. Un día, mientras caminaba por el pueblo, decidió que las bicicletas con frenos eran las mejores. Se inventó un método de frenar una bicicleta sin frenos, para no desesperar..."</blockquote>
+
+    <h3>Temperatura 1.0 + Top K = 1 (64,99 tok/s | 133 tokens | 0,09 s)</h3>
+    <blockquote>La bicicleta sin frenos era una figura que vivía en un pueblo pequeño, donde el aire era fresco y el sol brillaba con fuerza. El pueblo tenía una historia que se guardaba en la memoria de cada niño que la vio. La bicicleta sin frenos no era solo una cosa, sino un símbolo de libertad, de movimiento sin parar, de paso sin detener. Y por eso, cada vez que un niño se acercaba a la bicicleta, se le daba una mano, y se le daba una sonrisa.</blockquote>
+
+    <p><strong>Conclusión:</strong> Al subir la temperatura (de 0.2 a 1.6), las respuestas se vuelven más variadas y creativas, pero también más propensas a inventar palabras o giros extraños. Al fijar <strong>Top K = 1</strong> con temperatura 1.0, el modelo vuelve a elegir siempre el token más probable, generando un texto mucho más conservador y determinista.</p>
+  </section>
+
+  <section>
+    <h2>5. Reglamento del planetario (archivo adjunto)</h2>
+    <p>Ejecutado con <code>reglamento-planetario.txt</code> adjunto, <strong>Temperature = 0</strong> y <strong>Think desactivado</strong>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Pregunta</th>
+          <th>Respuesta del modelo</th>
+          <th>Comprobación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>¿Cuánto paga un grupo de 48 alumnos con 5 profesores?</td>
+          <td>2,75 € por alumno (48) + 2,75 € por profesor (5) = 11,25 €.</td>
+          <td><strong>Falla</strong> (el cálculo correcto es 138,40 €).</td>
+        </tr>
+        <tr>
+          <td>¿Qué hay que hacer con el móvil en la cúpula?</td>
+          <td>Utilizar el modo avión.</td>
+          <td><strong>Acierta</strong>.</td>
+        </tr>
+        <tr>
+          <td>¿Qué sesión tiene lengua de signos?</td>
+          <td>«Noche de Valdemora», domingos a las 11.30 h.</td>
+          <td><strong>Acierta el horario</strong> (añade el nombre inventado «Noche de Valdemora»).</td>
+        </tr>
+        <tr>
+          <td>¿Hay cafetería o máquinas expendedoras en el planetario?</td>
+          <td>No hay cafetería ni máquinas; acceso limitado a sesiones por teléfono o correo.</td>
+          <td><strong>Alucina / falla parcialmente</strong> (no lo menciona el documento).</td>
+        </tr>
+      </tbody>
+    </table>
+    <img src="5-1.png" alt="Respuestas del reglamento del planetario">
+  </section>
+
+  <section>
+    <h2>6. Preset personalizado</h2>
+    <p>Se creó un preset llamado <strong>Profesor FP</strong> con un <em>System Prompt</em> reutilizable para explicar conceptos de informática de forma sencilla, con ejemplos prácticos y un resumen final de dos líneas.</p>
+    <img src="6.png" alt="Captura del preset Profesor FP">
+  </section>
+
+  <section>
+    <h2>7. Experimento de la semilla (Seed = 42 vs. aleatoria)</h2>
+    <p>Se ejecutó el mismo prompt con <strong>Temperatura 1</strong> dos veces fijando la semilla a <code>42</code> y dos veces con semilla aleatoria.</p>
+    <ul>
+      <li><strong>Con Seed = 42:</strong> Aunque teóricamente debería producir textos idénticos, en la GPU (RTX 5060 Ti con CUDA) aparecieron diferencias por el no determinismo en coma flotante de los cálculos paralelos y la gestión interna de la semilla en LM Studio.</li>
+      <li><strong>Sin semilla (aleatoria):</strong> Se obtuvieron comienzos de cuento distintos en cada ejecución al partir de semillas diferentes.</li>
+    </ul>
+    <div class="grid">
+      <img src="a.png" alt="Prueba semilla 1">
+      <img src="aa.png" alt="Prueba semilla 2">
+      <img src="gg.png" alt="Prueba aleatoria 1">
+      <img src="ggg.png" alt="Prueba aleatoria 2">
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Análisis final</h2>
+    <p>En esta práctica se evaluaron las versiones cuantizadas <strong>Q4_K_M</strong> y <strong>Q8_0</strong> de <strong>Qwen3 0.6B</strong> en un equipo con procesador AMD Ryzen 5 5500, 31,80 GB de RAM y una GPU NVIDIA RTX 5060 Ti (15,93 GB de VRAM). En consumo de memoria estimada, Q4_K_M resultó más ligero (597,74 MB a 4 096 tokens y 1,34 GB a 32 768) frente a Q8_0 (919,75 MB y 1,66 GB respectivamente), aunque ambos modelos caben holgadamente en la VRAM de la gráfica.</p>
+    <p>En el benchmark de velocidad (30 ejecuciones), Q4_K_M ofreció menor latencia al primer token (0,069 s frente a 0,095 s), mientras que Q8_0 logró una media ligeramente superior en generación (258,92 tok/s frente a 237,96 tok/s). En calidad, ambos fallaron en la traducción y en respetar la extensión de 4 versos del poema, pero en el cálculo del tren Q4_K_M acertó siempre (3/3) y Q8_0 falló en dos intentos.</p>
+    <p>Con Temperatura 0, el modelo recuperó datos de un documento externo con precisión, aunque en tareas creativas necesitó valores altos. El experimento con <code>Seed = 42</code> demostró que el paralelismo en GPU introduce ligeras variaciones. En conjunto, elegiría <strong>Q4_K_M</strong> para dispositivos con memoria ajustada y <strong>Q8_0</strong> en equipos con GPU dedicada para priorizar precisión en textos y tareas generales.</p>
+  </section>
+
+  <section>
+    <h2>9. Uso de IA</h2>
+    <p>Se ha utilizado un asistente de IA generativa como apoyo para resolver dudas sobre la interfaz de LM Studio (activación del modo Developer y ajuste de parámetros), organizar los datos del benchmark, transcribir los textos de las capturas y estructurar el código HTML de esta página.</p>
+  </section>
+
+</body>
+</html>
